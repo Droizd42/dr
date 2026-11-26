@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#182b20">
+<title>Minecraft — Тайна шестого алмаза</title>
+<style>
+:root{--bg:#101a16;--panel:#1c2b22;--panel2:#26392c;--green:#69c34a;--lime:#a6e36a;--gold:#f5c451;--text:#f5f7ef;--muted:#c0cdbd;--line:#49634c;--red:#e57b67}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#35533b 0,#17271e 42%,#0d1512 100%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.wrap{max-width:920px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-weight:900;letter-spacing:.08em;color:var(--lime);font-size:.82rem}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:.82rem}
+.hero,.card,.finish{background:linear-gradient(145deg,rgba(38,57,44,.97),rgba(24,39,30,.98));border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 45px #0005}.hero{padding:clamp(22px,5vw,44px);text-align:center;overflow:hidden;position:relative}.pixel{font-size:clamp(3.4rem,12vw,6rem);line-height:1.15;filter:drop-shadow(0 8px 0 #0004)}h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.03;margin:12px 0;color:#fff;text-shadow:3px 3px #315c32}.subtitle{color:var(--muted);max-width:620px;margin:12px auto 22px;line-height:1.6}.primary,.secondary,.ghost{border:0;border-radius:13px;padding:13px 19px;font-weight:850;transition:.15s transform,.15s filter}.primary{background:linear-gradient(#a8e76c,#69bd43);color:#142314;box-shadow:0 5px 0 #3c7c2e}.primary:hover,.secondary:hover,.ghost:hover{filter:brightness(1.08);transform:translateY(-1px)}.secondary{background:#e7b94a;color:#2b230e;box-shadow:0 4px 0 #9b7025}.ghost{background:#304635;color:var(--text);border:1px solid #58745a}.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.progressbox{margin:18px 0 14px;padding:14px 16px;background:#14221a;border:1px solid var(--line);border-radius:16px}.progresshead{display:flex;justify-content:space-between;gap:10px;font-weight:750;font-size:.92rem;margin-bottom:9px}.bar{height:12px;background:#344638;border-radius:99px;overflow:hidden}.bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#72c64d,#c5ec75);transition:width .35s}.diamonds{display:flex;gap:8px;justify-content:center;margin:16px 0 4px}.diamond{width:35px;height:35px;display:grid;place-items:center;background:#20372b;border:1px solid #4d7151;border-radius:9px;color:#718b74;font-size:1.15rem}.diamond.done{color:#b9f5ff;background:#174c56;border-color:#65d4e8;text-shadow:0 0 12px #4edcf5;transform:rotate(0)}
+.card{padding:clamp(18px,4vw,30px);margin-top:16px}.eyebrow{color:var(--lime);font-size:.78rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.tasktitle{font-size:clamp(1.5rem,4vw,2.2rem);margin:7px 0 4px}.gift{display:inline-flex;gap:8px;align-items:center;background:#3c3320;border:1px solid #8c7438;color:#ffe39a;border-radius:999px;padding:8px 12px;font-weight:750;font-size:.9rem;margin:8px 0 16px}.story{color:var(--muted);line-height:1.65;margin:4px 0 16px}.taskbox{background:#132119;border:1px dashed #688365;border-radius:15px;padding:16px;line-height:1.7}.taskbox h3{margin:0 0 8px;color:#d5f2b7;font-size:1rem}.taskbox ol{padding-left:22px;margin:8px 0}.taskbox li{padding:3px 0}.hint,.answer,.giftreveal{margin-top:12px;padding:13px 15px;border-radius:13px;line-height:1.55}.hint{background:#26364a;border:1px solid #4c6d91;color:#dceaff}.answer{background:#2f3523;border:1px solid #7c8547;color:#f3edbf}.giftreveal{background:#3c3320;border:1px solid #9d813d;color:#ffe8ad;font-weight:750}.hidden{display:none!important}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.controls button{flex:1;min-width:145px}.smallnote{color:var(--muted);font-size:.86rem;line-height:1.5;margin-top:14px}.finish{text-align:center;padding:clamp(22px,5vw,42px);margin-top:18px}.finish h2{font-size:clamp(2rem,6vw,3rem);color:var(--gold);margin:8px 0}.badge{display:inline-block;border:2px dashed var(--gold);border-radius:16px;padding:14px 20px;margin:18px 0;color:#ffe9aa;font-weight:900;letter-spacing:.05em}.footer{text-align:center;color:#8fa28e;font-size:.78rem;margin-top:22px}.modalback{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:18px;z-index:5}.modal{max-width:560px;width:100%;background:#1d2c22;border:1px solid #66835e;border-radius:20px;padding:22px;box-shadow:0 20px 60px #0009}.modal h2{margin-top:0}.modal p{color:var(--muted);line-height:1.6}.safety{font-size:.83rem;color:#e4c9a2;border-left:3px solid var(--gold);padding-left:12px;margin-top:14px}
+@media(max-width:520px){.top{align-items:flex-start}.controls{flex-direction:column}.controls button{width:100%}.diamond{width:31px;height:31px}}
+@media print{body{background:#fff;color:#111}.top,.progressbox,.controls,.footer,.actions{display:none!important}.card,.hero,.finish{box-shadow:none;background:#fff;color:#111;border:1px solid #aaa}.story,.smallnote{color:#333}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">⛏ MINECRAFT • ДЕНЬ РОЖДЕНИЯ</div><div class="pill">Уровень 6 · 6 испытаний</div></div>
+  <section id="welcome" class="hero">
+    <div class="pixel">💎🟩⛏️</div>
+    <h1>Тайна шестого алмаза</h1>
+    <p class="subtitle">Стив потерял шесть волшебных алмазов! Только именинник сможет пройти испытания, найти сокровища и стать легендарным Мастером Minecraft.</p>
+    <div class="badge">МИССИЯ ДЛЯ ГЕРОЯ 6-ГО УРОВНЯ</div>
+    <p class="subtitle">Приготовься искать, разгадывать загадки, строить и побеждать. За каждое выполненное задание — один подарок!</p>
+    <button class="primary" onclick="startQuest()">Начать приключение ▶</button>
+    <div class="smallnote">Взрослый: заранее спрячьте подарки по карте тайников. Карточки открываются по одной.</div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="progressbox">
+      <div class="progresshead"><span id="progressLabel">Испытание 1 из 6</span><span id="progressPercent">0%</span></div>
+      <div class="bar"><span id="progressFill"></span></div>
+      <div class="diamonds" id="diamonds" aria-label="Собранные алмазы"></div>
+    </div>
+    <article class="card" id="taskCard" aria-live="polite">
+      <div class="eyebrow" id="taskEyebrow">Испытание №1</div>
+      <h2 class="tasktitle" id="taskTitle"></h2>
+      <div class="gift" id="taskGift"></div>
+      <p class="story" id="taskStory"></p>
+      <div class="taskbox"><h3>📜 Карточка задания</h3><div id="taskText"></div></div>
+      <div id="hintBox" class="hint hidden"></div>
+      <div id="answerBox" class="answer hidden"></div>
+      <div id="giftBox" class="giftreveal hidden"></div>
+      <div class="controls">
+        <button class="ghost" id="hintBtn" onclick="toggleHint()">💡 Подсказка</button>
+        <button class="ghost" id="answerBtn" onclick="toggleAnswer()">🔎 Помощь взрослому</button>
+        <button class="secondary" id="giftBtn" onclick="revealGift()">🎁 Показать, где подарок</button>
+        <button class="primary" id="completeBtn" onclick="completeTask()">Задание выполнено ✓</button>
+      </div>
+      <div class="smallnote" id="taskNote"></div>
+    </article>
+  </section>
+
+  <section id="ending" class="finish hidden">
+    <div class="pixel">🏆💎🐉</div>
+    <div class="eyebrow">Миссия успешно завершена</div>
+    <h2>Ты — легенда Minecraft!</h2>
+    <p class="story">Ты прошёл все шесть испытаний, собрал шесть алмазов, построил мир, спас деревню и победил дракона. Сегодня ты доказал, что достоин звания настоящего героя!</p>
+    <div class="badge">ЛЕГЕНДАРНЫЙ МАСТЕР MINECRAFT<br>УРОВЕНЬ 6</div>
+    <h3>🎂 С днём рождения!</h3>
+    <p class="story">Желаем строить самые крутые миры, находить редкие сокровища, побеждать любых драконов, не бояться приключений и каждый день узнавать что-то интересное!</p>
+    <p style="font-size:1.35rem;color:var(--lime);font-weight:900">+6 уровней счастья!</p>
+    <div class="actions"><button class="primary" onclick="window.print()">🖨 Распечатать диплом</button><button class="ghost" onclick="restartQuest()">↻ Пройти квест заново</button></div>
+  </section>
+  <div class="footer">Сценарий для домашнего праздника · Стив и команда Minecraft</div>
+</div>
+
+<div id="safetyModal" class="modalback hidden" role="dialog" aria-modal="true" aria-labelledby="safetyTitle">
+ <div class="modal"><h2 id="safetyTitle">🛡️ Правила финального испытания</h2><p>Для последнего задания взрослый заранее ставит бумажные мишени на коробку. Стрелять можно только по мишеням, в безопасном направлении и с небольшого расстояния.</p><div class="safety">Не направлять игрушку на людей или животных, не стрелять в лицо. Взрослый контролирует игрушку и мягкие патроны. Следуйте инструкции производителя.</div><div class="actions"><button class="primary" onclick="closeSafety()">Понятно, продолжаем!</button></div></div>
+</div>
+<script>
+const tasks = [
+ {title:'Построй мир Minecraft',gift:'🎁 Подарок: конструктор Minecraft №1',story:'Привет, строитель! Чтобы вернуть первый алмаз, нужно добыть ресурсы и построить свою первую башню.',html:'<p>Перед тобой три загадки. Отгадай их!</p><ol><li>Я зелёный сверху, коричневый внутри. На мне растёт трава. Что я?</li><li>Я блестящий, редкий и очень ценный. Меня ищут шахтёры. Что я?</li><li>Я твёрдый, серый и часто встречаюсь под землёй. Что я?</li></ol><p><strong>А теперь построй из кубиков башню из 6 блоков!</strong> Когда закончишь, ищи свой первый сундук.</p>',hint:'Подумай о блоке травы, самом ценном камне и обычном сером блоке.',answer:'Ответы: блок травы (земля), алмаз, камень. Подарок спрятан в шкафу или за диваном. Следующую карточку положите возле обуви.',place:'Ищи там, где живут твои вещи и одежда — в шкафу или за диваном.',note:'После вручения подарка отдайте первый бумажный алмаз. Следующая карточка ждёт возле обуви.'},
+ {title:'Гараж для Стива',gift:'🎁 Подарок: маленький игрушечный гараж',story:'Отличная работа! Но у Стива сломался гараж, и его машинки не могут выехать на дорогу. Помоги ему!',html:'<p>Выполни три задания:</p><ol><li>Найди в квартире три предмета, похожих на кубики.</li><li>Провези игрушечную машинку между двумя подушками, не задев их.</li><li>Отгадай загадку: «Четыре колеса, руль и мотор. По дороге еду я очень легко. Кто я?»</li></ol><p><strong>Молодец! Гараж найден. Забирай свою награду!</strong></p>',hint:'В последней загадке речь о транспорте, который ездит по дороге.',answer:'Ответ: машина. Подарок спрячьте рядом с игрушками или машинками. Следующая карточка — на кухне.',place:'Ищи там, где отдыхают твои игрушки или стоят машинки.',note:'Вручите гараж и второй бумажный алмаз. Следующую карточку положите на кухне.'},
+ {title:'Победи слизня',gift:'🎁 Подарок: слайм',story:'Ой-ой! На пути появился огромный зелёный слизень. Он оставил три следа — пройди испытания, чтобы его победить!',html:'<p><strong>Первое:</strong> подпрыгни 6 раз, как маленький слизень.</p><p><strong>Второе:</strong> пройди по дорожке из подушек, не наступая на пол. Взрослый поможет, если нужно.</p><p><strong>Третье:</strong> отгадай загадку: «Я зелёный и прыгучий, я похож на желе. В Minecraft я встречаюсь. Кто я?»</p><p><strong>Слизень побеждён! Найди его волшебную награду!</strong></p>',hint:'Это моб из Minecraft. Он зелёный, прыгает и оставляет после себя слизь.',answer:'Ответ: слизень. Слайм спрячьте в коробке или за подушкой. Следующая карточка ждёт в ванной, но не рядом с водой.',place:'Загляни туда, где прячутся мягкие вещи — например, за диванную подушку.',note:'Вручите слайм и третий бумажный алмаз. Открывайте его только на моющейся поверхности и под присмотром взрослого; не пробовать на вкус.'},
+ {title:'Спаси жителей от микробов',gift:'🎁 Подарок: пенка для мытья рук',story:'Тревога! В деревню Minecraft пробрались невидимые микробы. Нужно помочь жителям снова стать чистыми и здоровыми!',html:'<p><strong>Первое:</strong> найди в квартире место, где жители моют руки.</p><p><strong>Второе:</strong> назови три случая, когда нужно мыть руки.</p><p><strong>Третье:</strong> покажи, как правильно мыть руки: ладошки, пальчики, между пальцами и запястья.</p><p><strong>Отлично! Деревня спасена. Найди специальный предмет, который поможет жителям оставаться чистыми!</strong></p>',hint:'Вспомни, что ты делаешь перед едой, после прогулки и после туалета.',answer:'Примеры ответов: перед едой, после туалета, после прогулки или игры. Пенка — возле раковины или в безопасном шкафчике. Следующая карточка — в комнате рядом с книгами.',place:'Ищи там, где живёт вода и умывается Стив — возле раковины.',note:'Вручите пенку и четвёртый алмаз. Использовать по назначению, избегать попадания в глаза и рот; учитывайте возможную чувствительность кожи.'},
+ {title:'Секретная шахта',gift:'🎁 Подарок: конструктор Minecraft №2',story:'Ты спас деревню! Но остался самый редкий алмаз. Он спрятан глубоко в секретной шахте. Разгадай подсказки!',html:'<p>Ответь на три вопроса:</p><ol><li>Что светит днём на небе?</li><li>Что мягкое, на нём спят?</li><li>Где обычно лежат подушки и одеяло?</li></ol><p><strong>Теперь найди в квартире место, которое получилось из твоих ответов. Там тебя ждёт новый сундук!</strong></p>',hint:'Первый ответ — солнце. Второй — кровать. Третий подсказывает комнату.',answer:'Ответы: солнце, кровать, спальня. Подарок спрячьте под кроватью или в заранее выбранной коробке. Следующая карточка — возле входа в комнату.',place:'Ищи там, где ты отдыхаешь ночью — в спальне, возле кровати.',note:'Вручите второй конструктор и пятый алмаз. Последняя карточка ждёт возле входа в комнату.'},
+ {title:'Финальная битва с драконом',gift:'🎁 Главный подарок: игрушечный пистолет с мягкими патронами',story:'Герой! Ты собрал пять алмазов. Но впереди последнее испытание: появился дракон! Покажи свою меткость и защити мир Minecraft.',html:'<p>Перед тобой три мишени. На каждой нарисован монстр.</p><p>Твоя задача — попасть в мишени мягкими патронами и победить дракона!</p><p><strong>Если ты справишься, получишь главный подарок и станешь легендарным героем Minecraft!</strong></p>',hint:'Не спеши. Встань на обозначенное взрослым место, прицелься в бумажную мишень и стреляй только по команде.',answer:'Взрослый заранее ставит бумажные мишени на коробку. Стрельба только по мишеням и в безопасном направлении. Не направлять игрушку на людей или животных, не стрелять в лицо. Взрослый контролирует игрушку и патроны; соблюдайте инструкцию производителя.',place:'Главный сундук ждёт под праздничным покрывалом или в большой коробке!',note:'Вручите шестой алмаз и прочитайте финальное поздравление. Перед испытанием подтвердите, что правила безопасности понятны.'}
+];
+let current=0,completed=0;
+const $=id=>document.getElementById(id);
+function renderDiamonds(){ $('diamonds').innerHTML=Array.from({length:6},(_,i)=>`<div class="diamond ${i<completed?'done':''}">${i<completed?'💎':'◇'}</div>`).join(''); }
+function updateProgress(){ $('progressLabel').textContent=`Испытание ${Math.min(current+1,6)} из 6`;$('progressPercent').textContent=`${Math.round(completed/6*100)}%`;$('progressFill').style.width=`${completed/6*100}%`;renderDiamonds(); }
+function startQuest(){ $('welcome').classList.add('hidden');$('game').classList.remove('hidden');current=0;completed=0;showTask(); }
+function showTask(){const t=tasks[current];$('taskEyebrow').textContent=`ИСПЫТАНИЕ №${current+1}`;$('taskTitle').textContent=t.title;$('taskGift').textContent=t.gift;$('taskStory').textContent=t.story;$('taskText').innerHTML=t.html;$('hintBox').textContent='💡 Подсказка: '+t.hint;$('answerBox').textContent='🧑‍🏫 Для взрослого: '+t.answer;$('giftBox').textContent='🎁 Где искать подарок: '+t.place;$('taskNote').textContent=t.note;['hintBox','answerBox','giftBox'].forEach(id=>$(id).classList.add('hidden'));$('hintBtn').textContent='💡 Подсказка';$('answerBtn').textContent='🔎 Помощь взрослому';$('giftBtn').disabled=false;$('giftBtn').classList.remove('hidden');$('completeBtn').textContent=current===5?'Завершить квест 🏆':'Задание выполнено ✓';updateProgress();}
+function toggleHint(){let b=$('hintBox');b.classList.toggle('hidden');$('hintBtn').textContent=b.classList.contains('hidden')?'💡 Подсказка':'Скрыть подсказку';}
+function toggleAnswer(){let b=$('answerBox');b.classList.toggle('hidden');$('answerBtn').textContent=b.classList.contains('hidden')?'🔎 Помощь взрослому':'Скрыть помощь';}
+function revealGift(){ $('giftBox').classList.remove('hidden');$('giftBtn').textContent='🎁 Место подарка показано';$('giftBtn').disabled=true; }
+function completeTask(){if(current===5){$('safetyModal').classList.remove('hidden');return;}completed++;current++;showTask();}
+function closeSafety(){$('safetyModal').classList.add('hidden');completed=6;updateProgress();$('game').classList.add('hidden');$('ending').classList.remove('hidden');}
+function restartQuest(){current=0;completed=0;$('ending').classList.add('hidden');$('game').classList.add('hidden');$('welcome').classList.remove('hidden');updateProgress();}
+updateProgress();
+</script>
+</body>
+</html>
